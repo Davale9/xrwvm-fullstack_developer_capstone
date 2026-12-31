@@ -67,7 +67,7 @@ def registration(request):
         username_exist = True
     except Exception as ex:
         # If not, simply log this is a new user
-        logger.debug("{} is new user".format(username, ex))
+        logger.debug("{} is new user ({})".format(username, ex))
 
     # If it is a new user
     if not username_exist:
