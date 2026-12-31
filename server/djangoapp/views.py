@@ -143,9 +143,12 @@ def add_review(request):
             post_review(data)
             return JsonResponse({"status": 200})
         except Exception as ex:
-            return JsonResponse({"status": 401,
-                                 "message": "Error in posting review",
-                                 "Exception": ex
-                                })
+            return JsonResponse(
+                {
+                    "status": 401,
+                    "message": "Error in posting review",
+                    "Exception": str(ex),
+                }
+            )
     else:
         return JsonResponse({"status": 403, "message": "Unauthorized"})
