@@ -1,6 +1,6 @@
 # Uncomment the required imports before adding the code
 
-from django.shortcuts import render
+# from django.shortcuts import render
 # from django.http import HttpResponseRedirect, HttpResponse
 from django.contrib.auth.models import User
 # from django.shortcuts import get_object_or_404, render, redirect
@@ -65,17 +65,17 @@ def registration(request):
         # Check if user already exists
         User.objects.get(username=username)
         username_exist = True
-    except Excepcion as ex:
+    except Exception as ex:
         # If not, simply log this is a new user
-        logger.debug("{} is new user".format(username))
+        logger.debug("{} is new user".format(username, ex))
 
     # If it is a new user
     if not username_exist:
         # Create user in auth_user table
-        user = User.objects.create_user(username=username, 
-                                        first_name=first_name, 
-                                        last_name=last_name, 
-                                        password=password, 
+        user = User.objects.create_user(username=username,
+                                        first_name=first_name,
+                                        last_name=last_name,
+                                        password=password,
                                         email=email)
         # Login the user and redirect to list page
         login(request, user)
@@ -95,12 +95,12 @@ def get_cars(request):
     car_models = CarModel.objects.select_related('car_make')
     cars = []
     for car_model in car_models:
-        cars.append({"CarModel": car_model.name, 
+        cars.append({"CarModel": car_model.name,
                      "CarMake": car_model.car_make.name})
     return JsonResponse({"CarModels": cars})
 
 
-# Update the `get_dealerships` view to render 
+# Update the `get_dealerships` view to render
 # the index page with a list of dealerships
 def get_dealerships(request, state="All"):
     if (state == "All"):
@@ -143,7 +143,9 @@ def add_review(request):
             post_review(data)
             return JsonResponse({"status": 200})
         except Exception as ex:
-            return JsonResponse({"status": 401, 
-                                 "message": "Error in posting review"})
+            return JsonResponse({"status": 401,
+                                 "message": "Error in posting review",
+                                 "Exception": ex
+                                })
     else:
         return JsonResponse({"status": 403, "message": "Unauthorized"})
